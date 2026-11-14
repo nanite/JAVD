@@ -32,7 +32,6 @@ public class AdvancementProvider extends FabricAdvancementProvider {
                                 JAVDRegistry.PORTAL_BLOCK_ITEM.getEntry().get(),
                                 Component.translatable(ADVANCEMENT_ID),
                                 Component.translatable(ADVANCEMENT_DESCRIPTION_KEY),
-                                null,
                                 AdvancementType.TASK,
                                 true,
                                 true,

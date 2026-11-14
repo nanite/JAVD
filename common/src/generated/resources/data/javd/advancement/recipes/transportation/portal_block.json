@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "javd:portal_block"
+        "recipes": "javd:portal_block"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

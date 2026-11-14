@@ -31,9 +31,8 @@ import net.minecraft.world.level.biome.BiomeGenerationSettings;
 import net.minecraft.world.level.biome.BiomeSpecialEffects;
 import net.minecraft.world.level.biome.MobSpawnSettings;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.dimension.BuiltinDimensionTypes;
 import net.minecraft.world.level.dimension.DimensionType;
-import net.minecraft.world.level.levelgen.carver.ConfiguredWorldCarver;
+import net.minecraft.world.level.levelgen.carver.WorldCarver;
 import net.minecraft.world.level.levelgen.placement.PlacedFeature;
 import net.minecraft.world.timeline.Timeline;
 
@@ -62,15 +61,15 @@ public class JAVDData implements DataGeneratorEntrypoint {
 
     private void bootstrapBiome(BootstrapContext<Biome> context) {
         HolderGetter<PlacedFeature> placedFeatures = context.lookup(Registries.PLACED_FEATURE);
-        HolderGetter<ConfiguredWorldCarver<?>> configuredWorldCarvers = context.lookup(Registries.CONFIGURED_CARVER);
+        HolderGetter<WorldCarver> configuredWorldCarvers = context.lookup(Registries.CARVER);
         context.register(JAVDRegistry.Keys.BIOME, new Biome.BiomeBuilder()
                 .temperature(1)
                 .downfall(0.4f)
                 .hasPrecipitation(false)
                 .temperatureAdjustment(Biome.TemperatureModifier.NONE)
-                .setAttribute(EnvironmentAttributes.SKY_COLOR, 8103167)
-                .setAttribute(EnvironmentAttributes.FOG_COLOR, 12638463)
-                .setAttribute(EnvironmentAttributes.WATER_FOG_COLOR, 270131)
+                .setAttribute(EnvironmentAttributes.SKY_COLOR,  ARGB.vector3fFromRGB24(8103167))
+                .setAttribute(EnvironmentAttributes.FOG_COLOR, ARGB.vector3fFromRGB24(12638463))
+                .setAttribute(EnvironmentAttributes.WATER_FOG_COLOR, ARGB.vector3fFromRGB24(270131))
                 .specialEffects(new BiomeSpecialEffects.Builder()
                         .waterColor(4445678)
                         .build())
