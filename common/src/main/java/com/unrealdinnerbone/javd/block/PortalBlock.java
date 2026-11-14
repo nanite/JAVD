@@ -37,6 +37,6 @@ public class PortalBlock extends Block implements EntityBlock {
     @Nullable
     @Override
     public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
-        return JAVDRegistry.PORTAL.value().create(pos, state);
+        return JAVDRegistry.PORTAL.getEntry().get().create(pos, state);
     }
 }

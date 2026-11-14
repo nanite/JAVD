@@ -15,6 +15,6 @@ public class LootTableProvider extends FabricBlockLootSubProvider {
 
     @Override
     public void generate() {
-        dropSelf(JAVDRegistry.PORTAL_BLOCK.get());
+        dropSelf(JAVDRegistry.PORTAL_BLOCK.getEntry().get());
     }
 }

@@ -25,7 +25,7 @@ public class RecipeProvider extends FabricRecipeProvider {
         return new net.minecraft.data.recipes.RecipeProvider(registryLookup, exporter) {
             @Override
             public void buildRecipes() {
-                shaped(RecipeCategory.TRANSPORTATION, JAVDRegistry.PORTAL_BLOCK_ITEM.getHolder().value())
+                shaped(RecipeCategory.TRANSPORTATION, JAVDRegistry.PORTAL_BLOCK_ITEM.getEntry().get())
                         .pattern("OOO")
                         .pattern("OEO")
                         .pattern("OOO")

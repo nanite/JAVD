@@ -38,7 +38,7 @@ public class JAVDRegistry implements IRegistry {
 
     public static final RegistryEntry.ItemEntry<BlockItem> PORTAL_BLOCK_ITEM = ITEMS.registerBlockItem("portal_block", PORTAL_BLOCK, UnaryOperator.identity());
 
-    public static final Holder<BlockEntityType<?>> PORTAL = TILES.register("portal", () -> Regeneration.createBEType(PortalTileEntity::new, PORTAL_BLOCK.getHolder().value()));
+    public static final RegistryEntry<BlockEntityType<?>> PORTAL = TILES.register("portal", () -> Regeneration.createBEType(PortalTileEntity::new, PORTAL_BLOCK.getEntry().get()));
 
     public static final TagKey<Block> GENERATOR_BLOCKS = TagKey.create(Registries.BLOCK, JAVD.rl( "generator"));
 
@@ -52,7 +52,7 @@ public class JAVDRegistry implements IRegistry {
 
     @Override
     public void afterRegistered(ICreativeTabRegister register) {
-        register.addItemToCreativeTab(register.tabs().toolsAndUtilities(), List.of(PORTAL_BLOCK_ITEM));
+        register.addItemToCreativeTab(register.tabs().toolsAndUtilities(), List.of(() -> PORTAL_BLOCK_ITEM.getEntry().get()));
     }
 
     @Override

@@ -30,6 +30,7 @@ import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.biome.BiomeGenerationSettings;
 import net.minecraft.world.level.biome.BiomeSpecialEffects;
 import net.minecraft.world.level.biome.MobSpawnSettings;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.dimension.BuiltinDimensionTypes;
 import net.minecraft.world.level.dimension.DimensionType;
 import net.minecraft.world.level.levelgen.carver.ConfiguredWorldCarver;
@@ -81,6 +82,7 @@ public class JAVDData implements DataGeneratorEntrypoint {
 
 
     private void bootstrapDimensionType(BootstrapContext<DimensionType> context) {
+        HolderGetter<Block> blocks = context.lookup(Registries.BLOCK);
         HolderGetter<Timeline> holdergetter = context.lookup(Registries.TIMELINE);
         HolderGetter<WorldClock> clocks = context.lookup(Registries.WORLD_CLOCK);
         EnvironmentAttributeMap environmentattributemap = EnvironmentAttributeMap.builder()
@@ -102,7 +104,7 @@ public class JAVDData implements DataGeneratorEntrypoint {
                 -64,
                 384,
                 384,
-                BlockTags.INFINIBURN_OVERWORLD,
+                blocks.getOrThrow(BlockTags.INFINIBURN_OVERWORLD),
                 0.25F,
                 new DimensionType.MonsterSettings(UniformInt.of(0, 7), 0),
                 DimensionType.Skybox.OVERWORLD,

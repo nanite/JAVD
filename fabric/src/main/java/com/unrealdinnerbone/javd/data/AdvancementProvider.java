@@ -8,7 +8,7 @@ import net.fabricmc.fabric.api.datagen.v1.provider.FabricAdvancementProvider;
 import net.minecraft.advancements.Advancement;
 import net.minecraft.advancements.AdvancementHolder;
 import net.minecraft.advancements.AdvancementType;
-import net.minecraft.advancements.criterion.ChangeDimensionTrigger;
+import net.minecraft.advancements.triggers.ChangeDimensionTrigger;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.network.chat.Component;
 
@@ -29,7 +29,7 @@ public class AdvancementProvider extends FabricAdvancementProvider {
         consumer.accept(Advancement.Builder.advancement()
                 .parent(IDUtils.idFull("minecraft:story/mine_diamond"))
                 .display(
-                                JAVDRegistry.PORTAL_BLOCK_ITEM.getHolder().value(),
+                                JAVDRegistry.PORTAL_BLOCK_ITEM.getEntry().get(),
                                 Component.translatable(ADVANCEMENT_ID),
                                 Component.translatable(ADVANCEMENT_DESCRIPTION_KEY),
                                 null,

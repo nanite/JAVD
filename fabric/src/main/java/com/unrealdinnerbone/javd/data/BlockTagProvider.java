@@ -4,6 +4,7 @@ import com.unrealdinnerbone.javd.JAVDRegistry;
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricTagsProvider;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.references.BlockItemIds;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.level.block.Blocks;
 
@@ -18,24 +19,9 @@ public class BlockTagProvider extends FabricTagsProvider.BlockTagsProvider {
 
     @Override
     protected void addTags(HolderLookup.Provider arg) {
-        valueLookupBuilder(JAVDRegistry.GENERATOR_BLOCKS)
-                .add(Blocks.BLACK_CONCRETE)
-                .add(Blocks.BLUE_CONCRETE)
-                .add(Blocks.BROWN_CONCRETE)
-                .add(Blocks.CYAN_CONCRETE)
-                .add(Blocks.GRAY_CONCRETE)
-                .add(Blocks.GREEN_CONCRETE)
-                .add(Blocks.LIGHT_BLUE_CONCRETE)
-                .add(Blocks.LIGHT_GRAY_CONCRETE)
-                .add(Blocks.LIME_CONCRETE)
-                .add(Blocks.MAGENTA_CONCRETE)
-                .add(Blocks.ORANGE_CONCRETE)
-                .add(Blocks.PINK_CONCRETE)
-                .add(Blocks.PURPLE_CONCRETE)
-                .add(Blocks.RED_CONCRETE)
-                .add(Blocks.WHITE_CONCRETE)
-                .add(Blocks.YELLOW_CONCRETE);
-        valueLookupBuilder(BlockTags.MINEABLE_WITH_PICKAXE)
-                .add(JAVDRegistry.PORTAL_BLOCK.get());
+        BlockItemIds.CONCRETE.forEach(block -> builder(JAVDRegistry.GENERATOR_BLOCKS).add(block));
+
+        builder(BlockTags.MINEABLE_WITH_PICKAXE)
+                .add(JAVDRegistry.PORTAL_BLOCK.key());
     }
 }

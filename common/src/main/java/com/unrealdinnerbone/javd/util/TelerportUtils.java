@@ -30,7 +30,7 @@ public class TelerportUtils {
         if (toWorld != null) {
             findPortalLocation(toWorld, blockPos).ifPresentOrElse(portalLocation -> {
                         if (toWorld.getBlockState(portalLocation).isAir()) {
-                            toWorld.setBlockAndUpdate(portalLocation, JAVDRegistry.PORTAL_BLOCK.getHolder().value().defaultBlockState());
+                            toWorld.setBlockAndUpdate(portalLocation, JAVDRegistry.PORTAL_BLOCK.getEntry().get().defaultBlockState());
 
 
                             Iterable<Holder<Block>> tagOrEmpty = BuiltInRegistries.BLOCK.getTagOrEmpty(JAVDRegistry.GENERATOR_BLOCKS);
@@ -57,7 +57,7 @@ public class TelerportUtils {
 
 
     private static Optional<BlockPos> findPortalLocation(Level worldTo, BlockPos fromPos) {
-        if (worldTo.getBlockState(fromPos).is(JAVDRegistry.PORTAL_BLOCK) && isSafeSpawnLocation(worldTo, fromPos)) {
+        if (worldTo.getBlockState(fromPos).is(JAVDRegistry.PORTAL_BLOCK.getEntry().get()) && isSafeSpawnLocation(worldTo, fromPos)) {
             return Optional.of(fromPos.above());
         }
 

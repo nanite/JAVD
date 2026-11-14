@@ -5,7 +5,6 @@ license="All Rights Reserved unless stated otherwise. Distribution permission is
 modId="javd"
 version = "${mod_version}"
 displayName="Just Another Void Dimension"
-logoFile="assets/javd/logo.png"
 credits=""
 authors="UnRealDinnerbone"
 description="Adds a void dimension to the game."

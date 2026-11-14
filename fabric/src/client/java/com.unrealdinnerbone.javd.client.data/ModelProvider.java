@@ -14,7 +14,7 @@ public class ModelProvider extends FabricModelProvider {
 
     @Override
     public void generateBlockStateModels(BlockModelGenerators generator) {
-        generator.createTrivialCube(JAVDRegistry.PORTAL_BLOCK.getHolder().value());
+        generator.createTrivialCube(JAVDRegistry.PORTAL_BLOCK.getEntry().get());
     }
 
     @Override
