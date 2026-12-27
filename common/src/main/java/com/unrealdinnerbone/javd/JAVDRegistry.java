@@ -4,7 +4,6 @@ import com.unrealdinnerbone.javd.block.PortalBlock;
 import com.unrealdinnerbone.javd.block.PortalTileEntity;
 import com.unrealdinnerbone.trenzalore.api.platform.services.ICreativeTabRegister;
 import com.unrealdinnerbone.trenzalore.api.platform.services.IRegistry;
-import com.unrealdinnerbone.trenzalore.api.registry.AbstractRegistryObjects;
 import com.unrealdinnerbone.trenzalore.api.registry.BlockRegistryObjects;
 import com.unrealdinnerbone.trenzalore.api.registry.ItemRegistryObjects;
 import com.unrealdinnerbone.trenzalore.api.registry.Regeneration;
@@ -18,8 +17,8 @@ import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.dimension.DimensionType;
 import net.minecraft.world.level.material.MapColor;
 
@@ -34,7 +33,7 @@ public class JAVDRegistry implements IRegistry {
 
     private static final RegistryObjects<BlockEntityType<?>> TILES = Regeneration.create(JAVD.MOD_ID, Registries.BLOCK_ENTITY_TYPE);
 
-    public static final RegistryEntry.BlockEntry<PortalBlock> PORTAL_BLOCK = BLOCKS.register("portal_block", PortalBlock::new, properties -> properties.strength(5.0F, 6.0F).sound(SoundType.STONE).mapColor(MapColor.COLOR_BLUE));
+    public static final RegistryEntry.BlockEntry<PortalBlock> PORTAL_BLOCK = BLOCKS.register("portal_block", PortalBlock::new, properties -> properties.strength(5.0F, 6.0F).sound(BlockSoundSets.STONE).mapColor(MapColor.COLOR_BLUE));
 
     public static final RegistryEntry.ItemEntry<BlockItem> PORTAL_BLOCK_ITEM = ITEMS.registerBlockItem("portal_block", PORTAL_BLOCK, UnaryOperator.identity());
 
@@ -56,7 +55,7 @@ public class JAVDRegistry implements IRegistry {
     }
 
     @Override
-    public List<AbstractRegistryObjects<?>> getRegistryObjects() {
+    public List<RegistryObjects<?>> getRegistryObjects() {
         return List.of(BLOCKS, ITEMS, TILES);
     }
 
